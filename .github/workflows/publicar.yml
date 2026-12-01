@@ -37,6 +37,12 @@ jobs:
       HAY_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
+      # Si el panel avisó dos veces seguidas, esta ejecución pudo quedar esperando a la
+      # anterior, que ya guardó videos nuevos: se parte siempre de la última versión.
+      - name: Ponerse al día con main
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard origin/main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -52,7 +58,9 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git add data/videos.json
             git commit -m "Videos nuevos de YouTube"
-            git push
+            # Si justo entró otro cambio, no se detiene la publicación: los videos
+            # quedan igual en el sitio y se guardan en la próxima ejecución.
+            git push || echo "::warning::No se pudieron guardar los videos en el repositorio; se guardarán en la próxima ejecución."
           fi
 
       - run: node scripts/build.mjs
