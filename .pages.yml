@@ -408,7 +408,7 @@ content:
         label: Quiénes somos · pie de la foto del cierre
         type: string
       - name: nosotros_datos_legales
-        label: Quiénes somos · datos legales de la organización (solo en el pie de esa página; los pide Google para Organizaciones sin Fines de Lucro)
+        label: Datos legales de la organización (pie de todas las páginas; los pide Google para Organizaciones sin Fines de Lucro)
         type: text
       - name: pie_texto
         label: Texto del pie de página

@@ -363,7 +363,7 @@ ${cuerpo}
     <div><h4>El canal</h4><ul><li><a href="/#envivo">Señal en vivo</a></li><li><a href="/nosotros">Quiénes somos</a></li><li><a href="/#sintonia">Cómo sintonizarnos</a></li><li><a href="${enviaNota}">Envía tu nota</a></li><li><a href="mailto:${S.email}">${esc(S.email)}</a></li></ul></div>
   </div>
   <div class="wrap footer-legal"><span>© ${new Date().getFullYear()} ${esc(S.nombre)}</span><span>Medio comunitario autogestionado</span></div>
-  ${activo === 'nosotros' && tx('nosotros_datos_legales', '') ? `<p class="wrap footer-datos" data-nosnippet>${esc(tx('nosotros_datos_legales', ''))}</p>` : ''}
+  ${tx('nosotros_datos_legales', '') ? `<p class="wrap footer-datos" data-nosnippet>${esc(tx('nosotros_datos_legales', ''))}</p>` : ''}
 </footer>
 <dialog class="player" id="player" aria-label="Reproductor de video">
   <div class="player-inner">
