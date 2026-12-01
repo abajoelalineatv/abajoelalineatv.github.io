@@ -664,6 +664,7 @@ img.fg.vert { width: auto; aspect-ratio: 9 / 16; margin: 0 auto; object-fit: cov
 .footer ul a { text-decoration: none; font-size: 14px; }
 .footer ul a:hover { color: var(--red-ink); }
 .footer-legal { display: flex; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.footer-datos { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.5; opacity: .8; }
 
 /* ---------- player modal ---------- */
 .player { width: min(1100px, 94vw); max-width: none; padding: 0; border: 0; background: transparent; color: var(--text); }
