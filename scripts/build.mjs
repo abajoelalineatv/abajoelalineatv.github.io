@@ -360,7 +360,7 @@ ${cuerpo}
     </div>
     <div><h4>Noticias</h4><ul>${cfg.categorias.map((c) => `<li><a href="/${c.id}">${esc(c.nombre)}</a></li>`).join('')}</ul></div>
     <div><h4>Programas</h4><ul>${cfg.programas.map((p) => `<li><a href="/programa-${p.id}">${esc(p.nombre)}</a></li>`).join('')}</ul></div>
-    <div><h4>El canal</h4><ul><li><a href="/#envivo">Señal en vivo</a></li><li><a href="/nosotros">Quiénes somos</a></li><li><a href="/#sintonia">Cómo sintonizarnos</a></li><li><a href="${enviaNota}">Envía tu nota</a></li><li><a href="mailto:${S.email}">${esc(S.email)}</a></li></ul></div>
+    <div><h4>El canal</h4><ul><li><a href="/#envivo">Señal en vivo</a></li><li><a href="/nosotros">Quiénes somos</a></li><li><a href="/#sintonia">Cómo sintonizarnos</a></li><li><a href="${enviaNota}">Envía tu nota</a></li><li><a href="mailto:${S.email}">${esc(S.email)}</a></li><li><a href="/admin" rel="nofollow">Acceso equipo</a></li></ul></div>
   </div>
   <div class="wrap footer-legal"><span>© ${new Date().getFullYear()} ${esc(S.nombre)}</span><span>Medio comunitario autogestionado</span></div>
   ${tx('nosotros_datos_legales', '') ? `<p class="wrap footer-datos" data-nosnippet>${esc(tx('nosotros_datos_legales', ''))}</p>` : ''}
@@ -946,5 +946,17 @@ for (const [archivo, html] of Object.entries(paginas)) {
 const urls = Object.keys(paginas).filter((a) => a !== '404.html').map((a) => `${S.url}/${a === 'index.html' ? '' : a.replace(/\.html$/, '')}`);
 await writeFile(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 await writeFile(new URL('robots.txt', out), `User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${S.url}/sitemap.xml\n`);
+
+// /admin lleva al panel editorial. En Cloudflare lo resuelve _redirects (302); admin.html es la
+// alternativa para GitHub Pages (que ignora _redirects). Fuera del sitemap y con noindex.
+const panelAdmin = `${PANEL_BASE}/admin`;
+await writeFile(new URL('_redirects', out), `/admin ${panelAdmin} 302\n/admin/ ${panelAdmin} 302\n`);
+await writeFile(new URL('admin.html', out), `<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0; url=${panelAdmin}">
+<title>Acceso equipo — ${esc(S.nombre)}</title><link rel="canonical" href="${panelAdmin}">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c0c0e;color:#f3f0ea;font-family:system-ui,sans-serif}a{color:#e3141c}</style>
+</head><body><p>Abriendo el panel editorial… <a href="${panelAdmin}">Entrar al panel</a></p></body></html>
+`);
 
 console.log(`Listo: ${Object.keys(paginas).length} páginas · ${notas.length} noticias · ${videos.length} videos.`);
