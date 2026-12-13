@@ -410,6 +410,7 @@ content:
       - name: nosotros_datos_legales
         label: Datos legales de la organización (pie de todas las páginas; los pide Google para Organizaciones sin Fines de Lucro)
         type: text
+        description: Nombre legal, RUT y ciudad (Temuco, Región de La Araucanía, Chile). No escribas la dirección exacta de la sede (calle y número), por seguridad.
       - name: pie_texto
         label: Texto del pie de página
         type: text
