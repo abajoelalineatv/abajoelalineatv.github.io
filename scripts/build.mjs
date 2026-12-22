@@ -21,6 +21,10 @@ const leerLista = async (archivo) => {
 cfg.categorias = (await leerLista('content/secciones.json')).filter((c) => c.id && c.nombre).map((c) => ({ palabras: [], ...c, palabras: (c.palabras || []).filter(Boolean) }));
 cfg.programas = (await leerLista('content/programas.json')).filter((p) => p.id && p.nombre).map((p) => ({ ...p, palabras: (p.palabras || []).filter(Boolean) }));
 const anuncios = await leerLista('content/publicidad.json');
+// Páginas /publicidad (tarifario) y /privacidad. Si falta el archivo, no se crea la página ni su enlace en el pie.
+const leerObjeto = async (archivo) => { try { return await leerJSON(archivo); } catch (e) { console.warn(`⚠ No se pudo leer ${archivo}: ${e.message}`); return {}; } };
+const tarifario = await leerObjeto('content/tarifario.json');
+const privacidad = await leerObjeto('content/privacidad.json');
 // Textos editables desde el administrador ("Textos del sitio") → content/textos.json
 let T = {};
 try { T = await leerJSON('content/textos.json'); } catch (e) { console.warn(`⚠ No se pudo leer content/textos.json: ${e.message}`); }
@@ -360,7 +364,7 @@ ${cuerpo}
     </div>
     <div><h4>Noticias</h4><ul>${cfg.categorias.map((c) => `<li><a href="/${c.id}">${esc(c.nombre)}</a></li>`).join('')}</ul></div>
     <div><h4>Programas</h4><ul>${cfg.programas.map((p) => `<li><a href="/programa-${p.id}">${esc(p.nombre)}</a></li>`).join('')}</ul></div>
-    <div><h4>El canal</h4><ul><li><a href="/#envivo">Señal en vivo</a></li><li><a href="/nosotros">Quiénes somos</a></li><li><a href="/#sintonia">Cómo sintonizarnos</a></li><li><a href="${enviaNota}">Envía tu nota</a></li><li><a href="mailto:${S.email}">${esc(S.email)}</a></li><li><a href="/admin" rel="nofollow">Acceso equipo</a></li></ul></div>
+    <div><h4>El canal</h4><ul><li><a href="/#envivo">Señal en vivo</a></li><li><a href="/nosotros">Quiénes somos</a></li><li><a href="/#sintonia">Cómo sintonizarnos</a></li><li><a href="${enviaNota}">Envía tu nota</a></li>${tarifario.espacios?.length ? '<li><a href="/publicidad">Publicidad</a></li>' : ''}${privacidad.texto ? '<li><a href="/privacidad">Política de privacidad</a></li>' : ''}<li><a href="mailto:${S.email}">${esc(S.email)}</a></li><li><a href="/admin" rel="nofollow">Acceso equipo</a></li></ul></div>
   </div>
   <div class="wrap footer-legal"><span>© ${new Date().getFullYear()} ${esc(S.nombre)}</span><span>Medio comunitario autogestionado</span></div>
   ${tx('nosotros_datos_legales', '') ? `<p class="wrap footer-datos" data-nosnippet>${esc(tx('nosotros_datos_legales', ''))}</p>` : ''}
@@ -925,6 +929,54 @@ ${md('nosotros_derecho_texto') ? `
     <p>¿Es algo urgente o prefieres no crear una cuenta? Escríbenos a <a href="${correoNota}">${esc(S.email)}</a>.</p>
   </aside>
 </div></section>`,
+  });
+}
+
+// ---------- Publicidad (tarifario) ----------
+if (tarifario.espacios?.length) {
+  const t = tarifario;
+  const pesos = (n) => (Number(n) ? `$${String(Math.round(Number(n))).replace(/\B(?=(\d{3})+$)/g, '.')}` : 'Consultar');
+  const lista = (l) => `<ul>${(l || []).filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const cuerpoCorreo = ['Hola, quiero reservar un espacio publicitario.', '', 'Espacio:', 'Desde qué fecha:', 'Por 1 o 3 meses:', 'Enlace del aviso:', '', 'Datos para la factura', 'Razón social:', 'RUT:', 'Giro:', 'Dirección y comuna:', 'Correo:', '', '(Adjunto la imagen del aviso)'].join('\r\n');
+  const reservar = `mailto:${S.email}?subject=${encodeURIComponent('Publicidad en la web')}&body=${encodeURIComponent(cuerpoCorreo)}`;
+  add('publicidad.html', {
+    ruta: '/publicidad', titulo: t.titulo || 'Publicidad', desc: t.bajada,
+    cuerpo: `
+<section class="page-head"><div class="wrap"><h1>${esc(t.titulo || 'Publicidad')}</h1><p>${esc(t.bajada || '')}</p></div></section>
+<section class="block tarifario"><div class="wrap colabora-grid">
+  <div class="prose colabora-texto">
+    <h2>Espacios y precios</h2>
+    <table class="tarifas">
+      <thead><tr><th scope="col">Espacio</th><th scope="col">Imagen</th><th scope="col">1 mes</th><th scope="col">3 meses</th></tr></thead>
+      <tbody>${t.espacios.map((e) => `
+        <tr><th scope="row">${esc(e.nombre)}<small>${esc(e.detalle || '')}</small></th><td data-t="Imagen">${esc(e.tamano || '')}</td><td data-t="1 mes"><strong>${pesos(e.un_mes)}</strong></td><td data-t="3 meses"><strong>${pesos(e.tres_meses)}</strong></td></tr>`).join('')}
+      </tbody>
+    </table>
+    ${t.nota_precios ? `<p class="tarifas-nota">${esc(t.nota_precios)}</p>` : ''}
+    ${t.descuento ? `<p class="tarifas-descuento">${esc(t.descuento)}</p>` : ''}
+    ${t.incluye?.length ? `<h2>Qué incluye</h2>${lista(t.incluye)}` : ''}
+    ${t.pasos?.length ? `<h2>Cómo contratar</h2><ol class="colabora-pasos">${t.pasos.map((p) => `<li><strong>${esc(p.titulo)}.</strong> ${esc(p.texto)}</li>`).join('')}</ol>` : ''}
+    ${t.condiciones?.length ? `<h2>Condiciones</h2>${lista(t.condiciones)}` : ''}
+  </div>
+  <aside class="colabora-acciones">
+    <a class="btn" href="${esc(reservar)}">Reservar un espacio</a>
+    ${t.pdf ? `<a class="send-btn tarifas-pdf" href="${esc(t.pdf)}" target="_blank" rel="noopener">Descargar tarifario (PDF)</a>` : ''}
+    <p>El botón abre tu correo. También puedes escribirnos a <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>.</p>
+  </aside>
+</div></section>`,
+  });
+}
+
+// ---------- Política de privacidad ----------
+if (privacidad.texto) {
+  add('privacidad.html', {
+    ruta: '/privacidad', titulo: privacidad.titulo || 'Política de privacidad', desc: privacidad.bajada,
+    cuerpo: `
+<section class="page-head"><div class="wrap"><h1>${esc(privacidad.titulo || 'Política de privacidad')}</h1><p>${esc(privacidad.bajada || '')}</p></div></section>
+<section class="block"><div class="wrap"><div class="prose colabora-texto privacidad">
+  ${marked.parse(privacidad.texto)}
+  ${privacidad.actualizada ? `<p class="tarifas-nota">Última actualización: ${fecha(aFecha(privacidad.actualizada), 'larga')}.</p>` : ''}
+</div></div></section>`,
   });
 }
 

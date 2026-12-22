@@ -167,6 +167,31 @@ a.btn:active, .live-btn:active, .send-btn:active, .chip:active, .copy:active, .r
 .colabora-acciones p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
 .colabora-acciones p a { color: var(--text); }
 @media (max-width: 860px) { .colabora-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } .colabora-acciones { position: static; } }
+/* /publicidad y /privacidad */
+.tarifas { width: 100%; border-collapse: collapse; margin: 20px 0 14px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.tarifas th, .tarifas td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.tarifas thead th { font-size: 14px; color: var(--muted); }
+.tarifas th:nth-child(n+3), .tarifas td:nth-child(n+3) { text-align: right; white-space: nowrap; }
+.tarifas th:last-child, .tarifas td:last-child { padding-right: 0; }
+.tarifas td { color: var(--muted); }
+.tarifas td strong { font-size: 18px; }
+.tarifas small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+.prose .tarifas-nota { font-size: 14px; color: var(--muted); }
+.prose .tarifas-descuento { padding: 16px 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); }
+.tarifario li, .privacidad li { font-size: 18px; line-height: 1.55; color: #d6d2ca; margin-bottom: 10px; }
+.tarifario li::marker, .privacidad li::marker { color: var(--red-ink); }
+.privacidad { max-width: 720px; }
+.privacidad h2 { margin: 40px 0 12px; }
+.privacidad a { color: var(--text); }
+@media (max-width: 620px) {
+  .tarifas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tarifas, .tarifas tbody, .tarifas tr, .tarifas tbody th, .tarifas td { display: block; }
+  .tarifas tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .tarifas tbody th, .tarifas td { padding: 0; border: 0; }
+  .tarifas tbody th { margin-bottom: 8px; font-size: 18px; }
+  .tarifas td, .tarifas td:nth-child(n+3) { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; }
+  .tarifas td::before { content: attr(data-t); color: var(--muted); }
+}
 .tag-comunidad { color: var(--red-ink); }
 .tag-deportes { color: var(--green-ink); }
 .tag-cultura { color: var(--gold); }

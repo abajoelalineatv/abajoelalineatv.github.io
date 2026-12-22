@@ -1,0 +1,33 @@
+{
+  "titulo": "Publicidad en nuestra web",
+  "bajada": "Pon tu aviso en el sitio de un canal comunitario de Temuco. Con tu aporte ayudas a sostener un medio hecho desde el territorio.",
+  "espacios": [
+    { "nombre": "Portada, arriba", "detalle": "Bajo la señal en vivo", "tamano": "1200 × 200 px", "un_mes": 71400, "tres_meses": 178500 },
+    { "nombre": "Portada, al medio", "detalle": "Después de las noticias", "tamano": "1200 × 200 px", "un_mes": 47600, "tres_meses": 119000 },
+    { "nombre": "Secciones, arriba", "detalle": "En las páginas de secciones", "tamano": "1200 × 200 px", "un_mes": 41650, "tres_meses": 107100 },
+    { "nombre": "Notas, columna derecha", "detalle": "En las páginas de noticias", "tamano": "600 × 600 o 600 × 900 px", "un_mes": 41650, "tres_meses": 107100 },
+    { "nombre": "Notas, al final del texto", "detalle": "En las páginas de noticias", "tamano": "1200 × 300 px", "un_mes": 35700, "tres_meses": 89250 }
+  ],
+  "nota_precios": "Valores por espacio, en pesos chilenos, con IVA incluido.",
+  "descuento": "Las organizaciones sociales, cooperativas y emprendimientos locales tienen 50% de descuento.",
+  "incluye": [
+    "Tu imagen en el espacio elegido, durante el período contratado.",
+    "Un enlace a tu web, Instagram o WhatsApp.",
+    "Una segunda imagen para celulares, si la envías.",
+    "Máximo 3 avisadores por espacio. Si hay más de uno, se muestra uno al azar en cada visita."
+  ],
+  "pasos": [
+    { "titulo": "Escríbenos", "texto": "Cuéntanos qué espacio quieres y desde qué fecha. Adjunta la imagen, el enlace y tus datos de facturación." },
+    { "titulo": "Revisamos tu aviso", "texto": "Te confirmamos si hay cupo y si el aviso cumple las condiciones." },
+    { "titulo": "Pagas por transferencia", "texto": "Te enviamos los datos por correo cuando el aviso está aprobado. Emitimos factura." },
+    { "titulo": "Publicamos", "texto": "Tu aviso aparece en la fecha acordada y te mandamos una captura." }
+  ],
+  "condiciones": [
+    "El pago es por adelantado.",
+    "El aviso se entrega diseñado. El diseño se cotiza aparte.",
+    "Todos los avisos llevan la palabra «Publicidad».",
+    "Contratar un aviso no influye en las noticias ni en las columnas.",
+    "El canal puede rechazar avisos. No publicamos apuestas, créditos informales ni tratamientos de salud sin respaldo."
+  ],
+  "pdf": "/assets/tarifario-publicidad.pdf"
+}

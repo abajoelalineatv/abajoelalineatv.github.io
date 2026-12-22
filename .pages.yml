@@ -143,6 +143,38 @@ content:
             description: Después de esta fecha el aviso se oculta solo.
             type: date
 
+      - name: tarifario
+        label: Tarifario (página /publicidad)
+        type: file
+        path: content/tarifario.json
+        format: json
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: bajada, label: Bajada, type: text }
+          - name: espacios
+            label: Espacios y precios
+            description: Si cambias un precio aquí, actualiza también el PDF.
+            type: object
+            list: true
+            fields:
+              - { name: nombre, label: Espacio, type: string, required: true }
+              - { name: detalle, label: Dónde aparece, type: string }
+              - { name: tamano, label: Tamaño de la imagen, type: string }
+              - { name: un_mes, label: "Precio por 1 mes, IVA incluido (solo números, ej. 71400)", type: number }
+              - { name: tres_meses, label: "Precio por 3 meses, IVA incluido (solo números)", type: number }
+          - { name: nota_precios, label: Nota bajo los precios, type: string }
+          - { name: descuento, label: Descuento, type: text }
+          - { name: incluye, label: Qué incluye, type: string, list: true }
+          - name: pasos
+            label: Cómo contratar
+            type: object
+            list: true
+            fields:
+              - { name: titulo, label: Paso, type: string }
+              - { name: texto, label: Explicación, type: text }
+          - { name: condiciones, label: Condiciones, type: string, list: true }
+          - { name: pdf, label: "Dirección del PDF (vacío = sin botón de descarga)", type: string }
+
   # ───────────── EL CANAL ─────────────
   - name: canal
     label: El canal
@@ -208,6 +240,17 @@ content:
             description: Si un video de YouTube no pertenece a ningún programa, se ubica en la sección cuyo listado de palabras coincida más con su título.
             type: string
             list: true
+
+  - name: privacidad
+    label: Política de privacidad
+    type: file
+    path: content/privacidad.json
+    format: json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: bajada, label: Bajada, type: text }
+      - { name: actualizada, label: Fecha de la última actualización, type: date }
+      - { name: texto, label: Texto, type: rich-text }
 
   # ───────────── TEXTOS ─────────────
   - name: textos
